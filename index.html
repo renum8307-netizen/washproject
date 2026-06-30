@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garment Hero Section</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f8f8f8;
+    font-family:Arial, sans-serif;
+}
+
+.hero{
+    padding:80px 0;
+}
+
+.welcome{
+    color:#777;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-size:50px;
+    font-weight:700;
+    line-height:1.2;
+}
+
+.hero h1 span{
+    color:#b57be8;
+}
+
+.hero p{
+    color:#666;
+    margin-top:15px;
+    margin-bottom:25px;
+    max-width:450px;
+}
+
+.btn-custom{
+    background:#7d2ae8;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.btn-custom:hover{
+    background:#6520c7;
+    color:white;
+}
+
+.hero-images{
+    position:relative;
+    min-height:350px;
+}
+
+.img-top{
+    position:absolute;
+    top:0;
+    right:0;
+    width:250px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.img-bottom{
+    position:absolute;
+    top:110px;
+    left:40px;
+    width:260px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.dots{
+    position:absolute;
+    top:50px;
+    left:20px;
+    color:#999;
+    font-size:20px;
+    line-height:12px;
+}
+
+@media(max-width:991px){
+
+    .hero{
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero-images{
+        margin-top:40px;
+        min-height:auto;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+    }
+
+    .img-top,
+    .img-bottom{
+        position:static;
+        width:100%;
+        max-width:350px;
+        height:auto;
+    }
+
+    .dots{
+        display:none;
+    }
+}.creative-area{
+    background:#f4eef8;
+}
+
+.creative-image-box{
+    position:relative;
+}
+
+.creative-img{
+    width:100%;
+    max-width:420px;
+    border-radius:0 0 100px 0;
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.creative-tag{
+    background:#7c3aed;
+    color:white;
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:20px;
+    display:inline-block;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.creative-title{
+    font-size:38px;
+    font-weight:700;
+    color:#222;
+    margin-bottom:15px;
+}
+
+.creative-desc{
+    color:#666;
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.creative-card{
+    background:#fff;
+    padding:18px;
+    border-radius:8px;
+    min-height:90px;
+    font-size:14px;
+    color:#444;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.creative-card:hover{
+    transform:translateY(-5px);
+}
+
+@media(max-width:991px){
+
+    .creative-title{
+        font-size:30px;
+        text-align:center;
+    }
+
+    .creative-desc{
+        text-align:center;
+    }
+
+    .creative-tag{
+        display:table;
+        margin:0 auto 15px;
+    }
+
+    .creative-img{
+        max-width:100%;
+    }
+}
+
+@media(max-width:576px){
+
+    .creative-title{
+        font-size:24px;
+    }
+
+    .creative-card{
+        min-height:auto;
+    }
+}
+
+/* --- Services Section Styles --- */
+.services-wrapper {
+    background: #ffffff;
+    padding: 70px 0;
+}
+
+.services-badge {
+    background: #53006a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.services-main-heading {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+}
+
+.services-main-heading span {
+    color: #b57be8;
+    display: block;
+}
+
+/* Service Card Design */
+.service-item-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.service-item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(125, 42, 232, 0.15);
+}
+
+/* Image Container */
+.service-img-holder {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.service-img-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Small Sub-tag inside cards */
+.service-mini-tag {
+    font-size: 10px;
+    background: #f1e6fa;
+    color: #7d2ae8;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.service-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* Outline Button */
+.btn-service-action {
+    border: 1px solid #b57be8;
+    color: #7d2ae8;
+    background: transparent;
+    border-radius: 6px;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-service-action:hover {
+    background: #7d2ae8;
+    color: #ffffff;
+    border-color: #7d2ae8;
+}
+
+/* Responsive adjustments */
+@media(max-width: 767px) {
+    .services-main-heading {
+        font-size: 28px;
+    }
+    .service-img-holder {
+        height: 200px;
+    }
+}
+/* --- CTA Banner Section Styles --- */
+.expectation-banner-wrap {
+    padding: 60px 0;
+    background: #f8f8f8;
+}
+
+.expectation-cta-box {
+    background-color: #7914c6; /* Vibrant purple from image_be1e44.png */
+    border-radius: 16px;
+    padding: 60px 30px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Creating the custom geometric background circles from image_be1e44.png using pure CSS */
+.expectation-cta-box::before,
+.expectation-cta-box::after {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 50px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.expectation-cta-box::before {
+    top: -80px;
+    left: -60px;
+}
+
+.expectation-cta-box::after {
+    bottom: -80px;
+    right: -60px;
+}
+
+.expectation-title {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.btn-expectation-action {
+    background-color: #ffffff;
+    color: #7914c6;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-expectation-action:hover {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Responsive Overrides */
+@media (max-width: 767px) {
+    .expectation-cta-box {
+        padding: 40px 20px;
+    }
+    
+    .expectation-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    
+    .btn-expectation-action {
+        padding: 10px 22px;
+        font-size: 13px;
+    }
+}
+/* --- Testimonials Section Styles --- */
+.reviews-section-space {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+.reviews-top-meta {
+    margin-bottom: 45px;
+}
+
+.reviews-section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+.reviews-section-subtitle {
+    font-size: 14px;
+    color: #666666;
+    font-weight: 500;
+}
+
+/* Individual Review Card */
+.review-item-container {
+    background: #ffffff;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-top: 3px solid #f9f3fc;
+    transition: all 0.3s ease;
+}
+
+/* Featured card layout matching the prominent 2nd card in image_be73e0.png */
+.review-item-container.featured-card {
+    box-shadow: 0 15px 35px rgba(121, 20, 198, 0.12);
+    transform: translateY(-5px);
+}
+
+.review-card-body {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+/* Meta row containing stars and label badge */
+.review-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Custom CSS Stars */
+.review-star-rating {
+    color: #ffb100;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* Mini badge right side */
+.review-platform-badge {
+    color: #7914c6;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.review-platform-badge::before {
+    content: "●";
+    font-size: 10px;
+}
+
+.review-main-text {
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Footer layout inside card */
+.review-card-footer {
+    background-color: #f6eef7;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 0 0 4px 4px;
+}
+
+.review-avatar-frame {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #ccc;
+    flex-shrink: 0;
+}
+
+.review-avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-user-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111111;
+    margin: 0;
+}
+
+.review-user-role {
+    font-size: 10px;
+    color: #666666;
+    margin: 0;
+}
+
+/* Responsive fixes */
+@media (max-width: 991px) {
+    .reviews-section-title {
+        font-size: 30px;
+    }
+    .review-item-container.featured-card {
+        transform: none;
+        box-shadow: none;
+    }
+    .review-item-container {
+        border: 1px solid #eee;
+    }
+}
+</style>
+</head>
+<body>
+
+    <div id="header"></div>
+
+<!-- உங்க index page content -->
+
+<div id="footer"></div>
+
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-lg-6">
+                <p class="welcome">WELCOME TO</p>
+
+                <h1>
+                    <span>Best Business</span> of the<br>
+                    Garment Arena
+                </h1>
+
+                <p>
+                    Design Your Style, Unleash Your Creativity on
+                    Our Premium Apparel.
+                </p>
+
+                <a href="#" class="btn btn-custom">
+                    Get Free Consultation
+                </a>
+            </div>
+
+            <!-- Right Images -->
+            <div class="col-lg-6">
+                <div class="hero-images">
+                  <img src="/img/Group 1000001749.svg" alt="">
+
+                    <!-- <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+                         class="img-bottom"
+                         alt="Sewing Machine"> -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Creative Section Start -->
+<section class="creative-area py-5">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left Image -->
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="creative-image-box">
+                    <img src="/img/Garments Manufacturers in Pakistan _ Quality & Innovation 1.png" alt="Creative Team" class="img-fluid creative-img">
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="col-lg-7">
+                <div class="creative-content">
+
+                    <span class="creative-tag">ABOUT US</span>
+
+                    <h2 class="creative-title">
+                        Let's Build Something Creative Together
+                    </h2>
+
+                    <p class="creative-desc">
+                        KCG specializes in the manufacture of Printed labels,
+                        Woven Labels, Barcode Stickers & Heat Transfer Stickers.
+                    </p>
+
+                    <div class="row g-3 mt-2">
+
+                        <div class="col-md-6">
+                            <div class="creative-card">
+                                Exploring the Role of Labels in garments
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="creative-card">
+                                Best in the business
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="creative-card">
+                                Sustainable best production practices
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="creative-card">
+                                Reducing Environmental Economic
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Creative Section End -->
+ <section class="services-wrapper">
+    <div class="container text-center">
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <span class="services-badge">Our Services</span>
+                <h2 class="services-main-heading">
+                    Exploring the Role of 
+                    <span>Labels & Stickers</span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center text-start">
+            
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item-card">
+                    <div class="service-img-holder">
+                        <img src="/img/Rectangle 52.svg" alt="Printed Labels">
+                    </div>
+                    <span class="service-mini-tag">Garments</span>
+                    <h4 class="service-card-title">Printed Labels</h4>
+                    <a href="#" class="btn-service-action">Learn Today</a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item-card">
+                    <div class="service-img-holder">
+                        <img src="/img/Rectangle 52 (1).svg" alt="Barcode Stickers">
+                    </div>
+                    <span class="service-mini-tag">Garments</span>
+                    <h4 class="service-card-title">Barcode Stickers</h4>
+                    <a href="#" class="btn-service-action">Learn Today</a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item-card">
+                    <div class="service-img-holder">
+                        <img src="/img/Rectangle 52 (2).svg" alt="Heat Transfer Stickers">
+                    </div>
+                    <span class="service-mini-tag">Garments</span>
+                    <h4 class="service-card-title">Heat Transfer Stickers</h4>
+                    <a href="#" class="btn-service-action">Learn Today</a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item-card">
+                    <div class="service-img-holder">
+                        <img src="/img/Rectangle 52 (3).svg" alt="Woven Labels">
+                    </div>
+                    <span class="service-mini-tag">Garments</span>
+                    <h4 class="service-card-title">Woven Labels</h4>
+                    <a href="#" class="btn-service-action">Learn Today</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Expectation CTA Section Start -->
+<section class="expectation-banner-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-11 col-lg-12">
+                
+                <div class="expectation-cta-box text-center">
+                    
+                    <!-- Heading text from image_be1e44.png -->
+                    <h2 class="expectation-title">
+                        Provide the highest quality work that meets your expectation
+                    </h2>
+                    
+                    <!-- Call To Action Button -->
+                    <a href="#" class="btn-expectation-action">
+                        Get Free Consultation
+                    </a>
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Expectation CTA Section End -->
+ <!-- Testimonials Section Start -->
+<section class="reviews-section-space">
+    <div class="container">
+        
+        <!-- Section Header Area -->
+        <div class="row text-center justify-content-center">
+            <div class="col-12 reviews-top-meta">
+                <h2 class="reviews-section-title">Testimonials</h2>
+                <p class="reviews-section-subtitle">What Our Customers Are Saying</p>
+            </div>
+        </div>
+
+        <!-- Feedback Grid Area -->
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Card 1 -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="review-item-container">
+                    <div class="review-card-body">
+                        <div class="review-meta-row">
+                            <div class="review-star-rating">★★★★★</div>
+                            <span class="review-platform-badge">Testimonial</span>
+                        </div>
+                        <p class="review-main-text">
+                            I have been using Adidas shoes for over a year now and I love it! I can't imagine life without it. It's so easy to use, and the customer service is great.
+                        </p>
+                    </div>
+                    <div class="review-card-footer">
+                        <div class="review-avatar-frame">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Kristin Watson">
+                        </div>
+                        <div>
+                            <h5 class="review-user-name">Kristin Watson</h5>
+                            <p class="review-user-role">Fashion Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 (Featured layout with shadow as shown in image_be73e0.png) -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="review-item-container featured-card">
+                    <div class="review-card-body">
+                        <div class="review-meta-row">
+                            <div class="review-star-rating">★★★★★</div>
+                            <span class="review-platform-badge">Testimonial</span>
+                        </div>
+                        <p class="review-main-text">
+                            I have been using Adidas shoes for over a year now and I love it! I can't imagine life without it. It's so easy to use, and the customer service is great.
+                        </p>
+                    </div>
+                    <div class="review-card-footer">
+                        <div class="review-avatar-frame">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Kristin Watson">
+                        </div>
+                        <div>
+                            <h5 class="review-user-name">Kristin Watson</h5>
+                            <p class="review-user-role">Fashion Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="review-item-container">
+                    <div class="review-card-body">
+                        <div class="review-meta-row">
+                            <div class="review-star-rating">★★★★★</div>
+                            <span class="review-platform-badge">Testimonial</span>
+                        </div>
+                        <p class="review-main-text">
+                            I have been using Adidas shoes for over a year now and I love it! I can't imagine life without it. It's so easy to use, and the customer service is great.
+                        </p>
+                    </div>
+                    <div class="review-card-footer">
+                        <div class="review-avatar-frame">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Kristin Watson">
+                        </div>
+                        <div>
+                            <h5 class="review-user-name">Kristin Watson</h5>
+                            <p class="review-user-role">Fashion Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="review-item-container">
+                    <div class="review-card-body">
+                        <div class="review-meta-row">
+                            <div class="review-star-rating">★★★★★</div>
+                            <span class="review-platform-badge">Testimonial</span>
+                        </div>
+                        <p class="review-main-text">
+                            I have been using Adidas shoes for over a year now and I love it! I can't imagine life without it. It's so easy to use, and the customer service is great.
+                        </p>
+                    </div>
+                    <div class="review-card-footer">
+                        <div class="review-avatar-frame">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Kristin Watson">
+                        </div>
+                        <div>
+                            <h5 class="review-user-name">Kristin Watson</h5>
+                            <p class="review-user-role">Fashion Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Testimonials Section End -->
+ 
+<script src="include.js"></script>
+</body>
+</html>
